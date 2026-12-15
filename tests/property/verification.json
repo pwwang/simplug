@@ -1,0 +1,45 @@
+{
+ "repo": "simplug",
+ "suite": {
+  "rc": 0,
+  "wall_s": 0.54,
+  "tail": "....                                                                     [100%]\n============================= slowest 5 durations ==============================\n0.12s call     tests/property/test_property.py::test_plugin_selector_for_single_and_try_single\n0.08s call     tests/property/test_property.py::test_load_entrypoints_supports_legacy_entrypoints_api\n0.07s call     tests/property/test_property.py::test_zero_arg_and_self_signature_normalization\n0.05s call     tests/property/test_property.py::test_context_only_is_always_boolean\n\n(1 durations < 0.005s hidden.  Use -vv to show these durations.)\n4 passed in 0.41s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_property.py::test_zero_arg_and_self_signature_normalization",
+   "pre_fix_commit": "c3ced9015b620ddcb87ef412fb7c9faf412bc319",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_plugin_selector_for_single_and_try_single",
+   "pre_fix_commit": "911b5eedb484fd1704dca28d060643d7a72c30ab",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_load_entrypoints_supports_legacy_entrypoints_api",
+   "pre_fix_commit": "2528502555deaa9eef7a9e09cdfa017bae8630b9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 5.1,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_property.py::test_load_entrypoints_supports_legacy_entrypoints_api\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.95s"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_context_only_is_always_boolean",
+   "pre_fix_commit": "8c065fd1b504f595630f0ef86b8c692175a8be11",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.5,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_property.py::test_context_only_is_always_boolean\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.37s"
+  }
+ ],
+ "errors": []
+}
