@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import sys
-import inspect
 import warnings
 from collections import namedtuple
 from contextlib import nullcontext
 from enum import Enum
-from importlib import import_module, metadata
+from importlib import import_module
 from typing import Any, Callable, Dict, Iterable, List, Tuple, Union, Optional
 
 from diot import OrderedDiot
@@ -216,6 +215,8 @@ def makecall(call: SimplugImplCall, async_hook: bool = False) -> Any:
     Returns:
         The result of the call
     """
+    import inspect
+
     spec_prefix = "[async]" if async_hook else ""
     err_msg = (
         "Error while calling hook implementation, "
@@ -280,6 +281,8 @@ class SimplugWrapper:
     _instance_check: Optional[Tuple[Any, bool]]
 
     def __init__(self, plugin: Any, batch_index: int, index: int) -> None:
+        import inspect
+
         self.plugin = self._name = None
         if isinstance(plugin, str):
             try:
@@ -369,6 +372,8 @@ class SimplugWrapper:
         Returns:
             True if the plugin is a class, False otherwise
         """
+        import inspect
+
         return inspect.isclass(self.plugin)
 
     def enable(self) -> None:
@@ -462,6 +467,8 @@ class SimplugHook:
         Returns:
             Tuple of prepared arguments for the hook implementation
         """
+        import inspect
+
         if not hook.has_self:
             return args
 
@@ -881,6 +888,8 @@ class SimplugHooks:
             HookSignatureDifferentFromSpec: When the arguments of a hook
                 implementation is different from its specification
         """
+        import inspect
+
         if plugin.name in self._registry and plugin != self._registry[plugin.name]:
             raise PluginRegistered(
                 f"Another plugin named {plugin.name} " "has already been registered."
@@ -1093,6 +1102,8 @@ class Simplug:
                 means only load this entry_point. If it's a list of str, it
                 means load all the entry_points in the list.
         """
+        from importlib import metadata
+
         group = group or self.project
 
         if isinstance(only, str):
@@ -1291,6 +1302,8 @@ class Simplug:
             A decorator function of other argument is passed, or the hook spec
                 itself.
         """
+        import inspect
+
         if hook is None:
             return lambda hk: self.spec(
                 hk,
@@ -1333,6 +1346,8 @@ class Simplug:
         Returns:
             The wrapped hook implementation by `SimplugImpl`
         """
+        import inspect
+
         if hook.__name__ not in self.hooks._specs:
             raise NoSuchHookSpec(hook.__name__)
         return SimplugImpl(hook, "self" in inspect.signature(hook).parameters)
