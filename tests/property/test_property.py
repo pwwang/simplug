@@ -1,8 +1,8 @@
 """Property tests derived from historical simplug bug fixes."""
 
 import asyncio
+import importlib.metadata
 import itertools
-import types
 
 import pytest
 from hypothesis import given, settings, strategies as st
@@ -218,12 +218,14 @@ def _load_with_api(api_mode, only_kwargs, names, values, foreign_entries, slg):
                 grouped.setdefault(ep.group, []).append(ep)
             return grouped
 
-    original_metadata = splug.metadata
+    # load_entrypoints imports importlib.metadata lazily, so patch the module
+    # attribute it reads rather than a name on the simplug module.
+    original_entry_points = importlib.metadata.entry_points
     try:
-        splug.metadata = types.SimpleNamespace(entry_points=entry_points)
+        importlib.metadata.entry_points = entry_points
         slg.load_entrypoints(**only_kwargs)
     finally:
-        splug.metadata = original_metadata
+        importlib.metadata.entry_points = original_entry_points
 
     return slg.get_all_plugin_names(), slg.hooks.hook(0)
 
