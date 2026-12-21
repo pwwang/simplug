@@ -12,7 +12,7 @@ from typing import Any, Callable, Dict, Iterable, List, Tuple, Union, Optional
 
 from diot import OrderedDiot
 
-__version__ = "0.5.8"
+__version__ = "0.5.9"
 
 __all__ = [
     "SimplugImpl",
