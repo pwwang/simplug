@@ -1,0 +1,133 @@
+{
+ "repo": "simplug",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_property.py::test_zero_arg_and_self_signature_normalization",
+   "invariant": "Hook spec and implementation signatures are compared as lists stripped of a leading self, so empty parameter lists register successfully and mismatches raise HookSignatureDifferentFromSpec rather than IndexError.",
+   "primary_fix": "d633a1ec07a23985091ce6ac10f61c6b16aaf197",
+   "fix_commits": [
+    "d633a1ec07a23985091ce6ac10f61c6b16aaf197"
+   ],
+   "pre_fix_commit": "c3ced9015b620ddcb87ef412fb7c9faf412bc319",
+   "demonstrated": "confirmed: ERRORED at pre-fix c3ced9015b"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_plugin_selector_for_single_and_try_single",
+   "invariant": "The __plugin keyword is accepted exactly for SINGLE and TRY_SINGLE hooks, selects only the named plugin's result (returning None for absent plugins under TRY_SINGLE and raising ResultUnavailableError under SINGLE), is not passed to implementations, and is rejected with ValueError for other result modes.",
+   "primary_fix": "b22ba1d0ad9407e0933e61813a2ca977a9edc027",
+   "fix_commits": [
+    "b22ba1d0ad9407e0933e61813a2ca977a9edc027"
+   ],
+   "pre_fix_commit": "911b5eedb484fd1704dca28d060643d7a72c30ab",
+   "demonstrated": "confirmed: ERRORED at pre-fix 911b5eedb4"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_load_entrypoints_supports_legacy_entrypoints_api",
+   "invariant": "load_entrypoints produces identical group-scoped and only-filtered plugin registrations whether importlib.metadata.entry_points accepts a group keyword or only the legacy no-argument mapping API.",
+   "primary_fix": "3a2773e28d2195a4c54ffdde22bfd09568864c26",
+   "fix_commits": [
+    "3a2773e28d2195a4c54ffdde22bfd09568864c26"
+   ],
+   "pre_fix_commit": "2528502555deaa9eef7a9e09cdfa017bae8630b9",
+   "demonstrated": "confirmed: FAILED at pre-fix 2528502555"
+  },
+  {
+   "nodeid": "tests/property/test_property.py::test_context_only_is_always_boolean",
+   "invariant": "SimplugContext.only is always a bool: True for all-plain plugin selectors, False for all-prefixed or raw selectors, with mixed selectors raising SimplugException.",
+   "primary_fix": "7273ac058ef2bf425b4028e6c8b5758f39074cb4",
+   "fix_commits": [
+    "7273ac058ef2bf425b4028e6c8b5758f39074cb4"
+   ],
+   "pre_fix_commit": "8c065fd1b504f595630f0ef86b8c692175a8be11",
+   "demonstrated": "confirmed: FAILED at pre-fix 8c065fd1b5"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "84d8cfa3b73645397a151d3bce1f53cf65cde51e",
+   "date": "2026-04-15",
+   "subject": "feat: add py.typed file for type hinting support (#1)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging typing marker only - no runtime change"
+  },
+  {
+   "sha": "02d54d0f49b9bdc2e6953d2e8b7b50f85a883c8d",
+   "date": "2026-04-15",
+   "subject": "ci: fix checkout action version format",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow config only"
+  },
+  {
+   "sha": "72196060e874fbb1d8f571108784e17a4a933d8a",
+   "date": "2026-04-15",
+   "subject": "style: fix type annotation issues",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "52e259c9a8bf61d6af6cf820992255de591553e2",
+   "date": "2026-01-16",
+   "subject": "Fix Build Docs workflow by updating pymdown-extensions to >=9.0",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "7273ac058ef2bf425b4028e6c8b5758f39074cb4",
+   "date": "2024-03-13",
+   "subject": "style: fix mypy issues",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_property.py::test_context_only_is_always_boolean"
+  },
+  {
+   "sha": "a006c3a93abea0cd3225ec48d0090b867af2c030",
+   "date": "2023-04-11",
+   "subject": "\ud83d\udc9a Fix CI config",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow config only"
+  },
+  {
+   "sha": "3a2773e28d2195a4c54ffdde22bfd09568864c26",
+   "date": "2023-04-11",
+   "subject": "\ud83d\udc1b Fix fetching entry points for python<3.10",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_property.py::test_load_entrypoints_supports_legacy_entrypoints_api"
+  },
+  {
+   "sha": "b22ba1d0ad9407e0933e61813a2ca977a9edc027",
+   "date": "2022-12-08",
+   "subject": "\ud83d\ude91 Fix __plugin arg with SimplugResult.TRY_SINGLE",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_property.py::test_plugin_selector_for_single_and_try_single"
+  },
+  {
+   "sha": "d633a1ec07a23985091ce6ac10f61c6b16aaf197",
+   "date": "2022-10-25",
+   "subject": "[0.1.1] Fix when no args for hooks",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_property.py::test_zero_arg_and_self_signature_normalization"
+  },
+  {
+   "sha": "15a8c15b6bf1f97b67cdb6b3c72c4ea77052b2bd",
+   "date": "2020-10-20",
+   "subject": "Fix linting",
+   "module": "simplug/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "lint comments only - no runtime change"
+  }
+ ]
+}
